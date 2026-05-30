@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Recommendation</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<nav>
+    <a href="/">Home</a>
+    <a href="/about">About</a>
+    <a href="/menu">Menu</a>
+    <a href="/booking">Booking</a>
+    <a href="/recommendation">Recommendation</a>
+    <a href="/contact">Contact</a>
+</nav>
+
+<div class="container">
+
+<h1>Food Recommendation</h1>
+
+<div class="card">
+
+<form method="POST">
+
+<select name="mood" required>
+
+<option value="">Select Your Mood</option>
+<option value="happy">Happy 😊</option>
+<option value="sad">Sad 😔</option>
+<option value="tired">Tired 😴</option>
+<option value="hungry">Hungry 😋</option>
+
+</select>
+
+<button type="submit">Recommend Food</button>
+
+</form>
+
+{% if food %}
+
+<h2>Recommended Foods:</h2>
+
+<ul>
+{% for item in food %}
+<li><h3>{{ item }}</h3></li>
+{% endfor %}
+</ul>
+
+{% endif %}
+
+</div>
+
+</div>
+
+</body>
+</html>
